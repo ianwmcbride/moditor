@@ -1,23 +1,32 @@
 import { GAME_COVER_PATH } from "../constants";
 import type Mod from "./Mod";
 
+export type GameTitle =
+{
+    display: string,
+    nexus: string
+}
+
 export default class Game
 {
     private _id: number;
-    private _title: string;
+    private _title: GameTitle;
+    private _version: string;
     private _coverSrc: string;
     private _mods: Mod[];
     private _lastScan: Date;
 
     constructor (
         id: number,
-        title: string,
-        coverSrc: string = 'default.png',
+        title: GameTitle,
+        version: string,
+        coverSrc: string,
         mods: Mod[] = [],
         lastScan: Date,
     ) {
         this._id = id;
         this._title = title;
+        this._version = version;
         this._coverSrc = coverSrc;
         this._mods = mods;
         this._lastScan = lastScan;
@@ -28,9 +37,14 @@ export default class Game
         return this._id;
     }
 
-    public getTitle(): string
+    public getTitle(): GameTitle
     {
         return this._title;
+    }
+
+    public getVersion(): string
+    {
+        return this._version;
     }
 
     public getCoverSrc(): string
@@ -66,12 +80,12 @@ export default class Game
 
     public getUnscannedMods(): Mod[]
     {
-        return this._mods.filter(m => m.scanned);
+        return this._mods.filter(m => m.isScanned());
     }
 
     public getInvalidMods(): Mod[]
     {
-        return this._mods.filter(m => m.isValid === false);
+        return this._mods.filter(m => m.isValid() === false);
     }
 
     public updateLastScan(date?: Date): void
