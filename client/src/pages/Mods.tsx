@@ -6,19 +6,22 @@ import '../Mods.css';
 import Header from '../components/Header'
 import ModListItem from '../components/ModListItem';
 import Game from '../classes/Game';
+import { useState } from 'react';
+import ModDescList from '../components/ModDescList';
 
 type ModsProps = {
     games: Game[];
 }
 
-
-
 function Mods({ games }: ModsProps) {
+
     const { gameId } = useParams();
 
     const game = games.find((g) => g.getId() == Number(gameId));
 
     if (game === undefined) throw redirect("/");
+
+    const [selectedModId, updateSelectedMod] = useState(0)
 
     if (game.getMods().length === 0)
     {
@@ -32,30 +35,36 @@ function Mods({ games }: ModsProps) {
         )
     }
 
-    const TEST_MOD_INDEX = 1;
+    const selectedMod = game.getMods().find(mod => mod.getId() === selectedModId) ?? game.getMods()[0];
 
     return (
         <>
             <Header />
             <main id="mods">
-                <h2>- Mod List Manager -</h2>
                 <div id="modlist-panels-container">
-                    <div className='panel' id='panel-scanner'>
-                        <div id='scanner-title'>
-                            <h3>{game.getTitle()}</h3>
-                            <p>Current Game</p>
+
+                    {/* Panel 1 - Current Game Info */}
+                    <div className='panel' id='panel-game'>
+                        <div className='panel-header header-game'>
+                            <p>Game</p>
                         </div>
-                        <div id='scanner-info'>
+                        <div id='game-title'>
+                            <h3>{game.getTitle().display}</h3>
+                            <p className='panel-subtitle'>{game.getVersion()}</p>
+                        </div>
+                        <div id='game-info'>
                             <p>Mods: <span>{game.getMods().length}</span></p>
                             <p>Invalid: <span>{game.getInvalidMods().length}</span></p>
                             <p>Untracked: <span>{game.getUnscannedMods().length}</span></p>
                             <p>Last Scan: <span>{game.getLastScan()}</span></p>
                         </div>
-                        <div id='scanner-scanbtn'>
-                            <button>Scan <i className="fa-solid fa-rotate"></i></button>
-                        </div>
                     </div>
+
+                    {/* Panel 2 - Modlist */}
                     <div className='panel' id='panel-modlist'>
+                        <div className='panel-header header-modlist'>
+                            <p>Modlist</p>
+                        </div>
                         <table>
                             <thead>
                                 <tr>
@@ -67,23 +76,56 @@ function Mods({ games }: ModsProps) {
                                 </tr>
                             </thead>
                             <tbody>
-                                {game.getMods().map(m => <ModListItem {...m} key={m.Id}/>)}
+                                {game.getMods().map(m => (
+                                    <ModListItem 
+                                        mod={m} 
+                                        updateSelectedMod={updateSelectedMod} 
+                                        key={m.getId()} 
+                                    />
+                                ))}
                             </tbody>
                         </table>
+                        <div id='mod-table-footer'>
+                            <a href='/' id='btn-add-mod'>Add Mod +</a>
+                            <button id='btn-scan'>Scan <i className="fa-solid fa-rotate"></i></button>
+                        </div>
                     </div>
+
+                    {/* Panel 3 - Selected Mod Info */}
                     <div className='panel' id='panel-moddesc'>
+                        <div className='panel-header header-moddesc'>
+                            <p>Selected Mod</p>
+                        </div>
                         <div id='mod-desc-title'>
-                            <h4>{game.getMods()[0].name}</h4>
-                            <p>{game.getMods()[0].category}</p>
+                            <h4>{selectedMod.getName()}</h4>
+                            <p className='panel-subtitle'>{selectedMod.getCategory()}</p>
+                        </div>
+                        <div id='mod-desc-link'>
+                            <a href={selectedMod.getLink()} target='_blank'>Mod Page</a>
                         </div>
                         <div id='mod-desc-requires'>
-                            <p>[Requires]</p>
-                            
+                            <p className='mod-desc-list-header'>Requires</p>
+                            {
+                                selectedMod.getRequires().length > 0 
+                                    ? <ModDescList mods={selectedMod.getRequires()} />
+                                    : <p>None</p>
+                            }
+                        </div>
+                        <div id='mod-desc-requiredby'>
+                            <p className='mod-desc-list-header'>Required By</p>
+                            {
+                                selectedMod.getRequiredBy().length > 0 
+                                    ? <ModDescList mods={selectedMod.getRequiredBy()} />
+                                    : <p>None</p>
+                            }
                         </div>
                         <div id='mod-desc-notes'>
                             <p>[Notes]</p>
-                            {game.getMods()[0].notes ?? game.getMods()[0].notes.map(n => (
-                                <p className='mod-desc-note'>{n}</p>
+                            {selectedMod.getNotes().map(n => (
+                                <p 
+                                    className='mod-desc-note' 
+                                    key={selectedMod.getNotes().indexOf(n)}
+                                >{n}</p>
                             ))}
                         </div>
                         <div></div>
