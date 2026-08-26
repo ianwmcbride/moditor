@@ -1,69 +1,119 @@
+
 #modlist-panels-container
 {
     display: flex;
+    justify-content: center;
     gap: 2rem;
 
-    #panel-scanner
+    .panel-header
     {
-        #scanner-title
-        {
-            color: var(--primary-color);
-            background-color: var(--foreground);
-            font-size: 1rem;
-            padding: 0.67rem 0.5rem;
-        }
-
-        #scanner-info
-        {
-            background-color: var(--middleground);
-        }
+        margin: 1rem 0 1rem 0;
 
         p
         {
-            color: var(--primary-text);
-            padding: 0.5rem;
-
-            span
-            {
-                color: var(--secondary-text);
-            }
-        }
-
-        p:nth-child(odd)
-        {
-            background-color: var(--background);
-        }
-
-        #scanner-scanbtn button
-        {
-            width: 100%;
-            padding: 0.5rem;
-            margin-top: 0.5rem;
-            background-color: var(--primary-color);
-            color: var(--background);
-            border: 1px solid var(--primary-color);
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 1rem;
-            transition: all 0.1s ease-in;
-        }
-
-        #scanner-scanbtn button:hover
-        {
-            color: var(--primary-color);
-            background-color: var(--background);
+            text-align: center;
+            color: var(--secondary-text);
         }
     }
 
-    /* #panel-moddesc
+    #game-title, #mod-desc-title
     {
+        background-color: var(--foreground);
+        padding: 0.67rem;
 
-    } */
+        h3, h4
+        {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        .panel-subtitle
+        {
+            color: var(--secondary-text);
+            font-size: 0.9rem;
+            margin-top: 4px;
+            font-weight: 400;
+        }
+    }
+
+    #panel-game
+    {
+        #game-info
+        {
+            background-color: var(--middleground);
+
+            p
+            {
+                color: var(--primary-text);
+                padding: 0.5rem;
+
+                span
+                {
+                    color: var(--secondary-text);
+                }
+            }
+
+            p:nth-child(odd)
+            {
+                background-color: var(--background);
+            }
+
+        }
+    }
+
+    #panel-modlist
+    {
+       #mod-table-footer
+       {
+            display: flex;
+            justify-content: end;
+            margin-top: 8px;
+            gap: 8px;
+
+            #btn-add-mod, #btn-scan
+            {
+                cursor: pointer;
+                font-weight: 600;
+                font-size: 1rem;
+                transition: all 0.1s ease-in;
+                padding: 0.5rem 1.33rem;
+                border-radius: 4px;
+            }
+
+            #btn-add-mod
+            {
+                border: 1px solid var(--primary-color);
+                text-decoration: none;
+                color: var(--primary-color);
+                
+            }
+
+            #btn-add-mod:hover
+            {
+                text-decoration: underline;
+            }
+
+            #btn-scan
+            {
+                color: var(--background);
+                background-color: var(--primary-color);
+                outline: none;
+                border: 1px solid var(--primary-color);
+            }
+       }
+    }
+
+    #panel-moddesc
+    {
+        #mod-desc-link
+        {
+            text-align: center;
+            padding: 0.5rem;
+        }
+    }
 }
 
-table
-{
+table {
     background-color: var(--middleground);
     margin: auto;
     border-collapse: collapse;
