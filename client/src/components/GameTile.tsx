@@ -14,7 +14,7 @@ export default function GameTile({game}: GameProps) {
             <a href={`/game/${id}/mods`}>
                 <img src={coverImg} className="game-tile-cover"/>
                 <h4 className="game-tile-mod-count">{modsLen} mods</h4>
-                <h3 className="game-tile-title">{title}</h3>
+                <h3 className="game-tile-title">{title.display}</h3>
             </a>
         </li>
     )
